@@ -1,0 +1,410 @@
+[
+  {
+    "line": 1265,
+    "name": "root",
+    "method": "GET",
+    "path": "/"
+  },
+  {
+    "line": 1279,
+    "name": "upload_dataset",
+    "method": "POST",
+    "path": "/api/upload"
+  },
+  {
+    "line": 1321,
+    "name": "upload_highsize_dataset",
+    "method": "POST",
+    "path": "/api/highsize/upload"
+  },
+  {
+    "line": 1378,
+    "name": "get_session_data",
+    "method": "GET",
+    "path": "/api/session/{session_id}/data"
+  },
+  {
+    "line": 1419,
+    "name": "get_highsize_session_data",
+    "method": "GET",
+    "path": "/api/highsize/session/{session_id}/data"
+  },
+  {
+    "line": 1430,
+    "name": "analyze_dataset",
+    "method": "POST",
+    "path": "/api/analyze"
+  },
+  {
+    "line": 1519,
+    "name": "grounded_insight",
+    "method": "POST",
+    "path": "/api/grounded-insight"
+  },
+  {
+    "line": 1619,
+    "name": "set_session_marks",
+    "method": "POST",
+    "path": "/api/session/{session_id}/marks"
+  },
+  {
+    "line": 1631,
+    "name": "apply_session_edits",
+    "method": "POST",
+    "path": "/api/session/{session_id}/edits"
+  },
+  {
+    "line": 1664,
+    "name": "apply_session_formula",
+    "method": "POST",
+    "path": "/api/session/{session_id}/formula"
+  },
+  {
+    "line": 1722,
+    "name": "exec_python",
+    "method": "POST",
+    "path": "/api/exec-python"
+  },
+  {
+    "line": 2039,
+    "name": "generate_pptx",
+    "method": "POST",
+    "path": "/api/generate-pptx"
+  },
+  {
+    "line": 2141,
+    "name": "submit_contact",
+    "method": "POST",
+    "path": "/api/contact"
+  },
+  {
+    "line": 2166,
+    "name": "upload_data",
+    "method": "POST",
+    "path": "/upload"
+  },
+  {
+    "line": 2310,
+    "name": "upload_batch_data",
+    "method": "POST",
+    "path": "/upload/batch"
+  },
+  {
+    "line": 2429,
+    "name": "get_risk_summary",
+    "method": "GET",
+    "path": "/risk_summary"
+  },
+  {
+    "line": 2494,
+    "name": "get_asset_details",
+    "method": "GET",
+    "path": "/asset/{asset_id}"
+  },
+  {
+    "line": 2591,
+    "name": "industrial_live_upload",
+    "method": "POST",
+    "path": "/industrial/live/upload"
+  },
+  {
+    "line": 2643,
+    "name": "industrial_live_streams",
+    "method": "GET",
+    "path": "/industrial/live/streams"
+  },
+  {
+    "line": 2657,
+    "name": "industrial_live_drift",
+    "method": "GET",
+    "path": "/industrial/live/drift/{stream_id}"
+  },
+  {
+    "line": 2669,
+    "name": "industrial_live_drivers",
+    "method": "GET",
+    "path": "/industrial/live/drivers/{stream_id}"
+  },
+  {
+    "line": 2689,
+    "name": "industrial_prescriptive_recommend",
+    "method": "POST",
+    "path": "/industrial/prescriptive/recommend"
+  },
+  {
+    "line": 2759,
+    "name": "industrial_twin_simulate",
+    "method": "POST",
+    "path": "/industrial/twin/simulate"
+  },
+  {
+    "line": 2785,
+    "name": "health_check",
+    "method": "GET",
+    "path": "/health"
+  },
+  {
+    "line": 2797,
+    "name": "get_failure_mode_catalog",
+    "method": "GET",
+    "path": "/failure_modes/catalog"
+  },
+  {
+    "line": 2806,
+    "name": "get_ingestion_report",
+    "method": "GET",
+    "path": "/ingestion/report/{report_id}"
+  },
+  {
+    "line": 2815,
+    "name": "normalize_time_value",
+    "method": "POST",
+    "path": "/time/normalize"
+  },
+  {
+    "line": 2839,
+    "name": "time_recommendation",
+    "method": "POST",
+    "path": "/agent/time/recommendation"
+  },
+  {
+    "line": 2849,
+    "name": "time_policy_decision",
+    "method": "POST",
+    "path": "/agent/time/policy"
+  },
+  {
+    "line": 2860,
+    "name": "confirm_fix",
+    "method": "POST",
+    "path": "/agent/confirm_fix"
+  },
+  {
+    "line": 2868,
+    "name": "get_agent_context",
+    "method": "GET",
+    "path": "/agent/context/{asset_id}"
+  },
+  {
+    "line": 2874,
+    "name": "get_copilot_status",
+    "method": "GET",
+    "path": "/copilot/status"
+  },
+  {
+    "line": 2883,
+    "name": "refresh_copilot_model",
+    "method": "POST",
+    "path": "/copilot/model-refresh"
+  },
+  {
+    "line": 2893,
+    "name": "compare_upload",
+    "method": "POST",
+    "path": "/compare/upload"
+  },
+  {
+    "line": 2942,
+    "name": "get_compare_report",
+    "method": "GET",
+    "path": "/compare/report/{report_id}"
+  },
+  {
+    "line": 2950,
+    "name": "compare_health",
+    "method": "GET",
+    "path": "/compare/health"
+  },
+  {
+    "line": 2959,
+    "name": "run_compare_agent",
+    "method": "POST",
+    "path": "/compare/agent/run"
+  },
+  {
+    "line": 2979,
+    "name": "compare_agent_status",
+    "method": "GET",
+    "path": "/compare/agent/status/{job_id}"
+  },
+  {
+    "line": 2987,
+    "name": "compare_agent_logs",
+    "method": "GET",
+    "path": "/compare/agent/logs/{job_id}"
+  },
+  {
+    "line": 2995,
+    "name": "get_compare_copilot_status",
+    "method": "GET",
+    "path": "/compare/copilot/status"
+  },
+  {
+    "line": 3004,
+    "name": "refresh_compare_copilot_model",
+    "method": "POST",
+    "path": "/compare/copilot/model-refresh"
+  },
+  {
+    "line": 3014,
+    "name": "get_compare_copilot_context",
+    "method": "POST",
+    "path": "/compare/copilot/context/{report_id}"
+  },
+  {
+    "line": 3038,
+    "name": "compare_copilot_query",
+    "method": "POST",
+    "path": "/compare/copilot/query"
+  },
+  {
+    "line": 3063,
+    "name": "reset_compare_copilot_session",
+    "method": "POST",
+    "path": "/compare/copilot/session/{session_id}/reset"
+  },
+  {
+    "line": 3070,
+    "name": "get_analyzer_copilot_status",
+    "method": "GET",
+    "path": "/analysis/copilot/status"
+  },
+  {
+    "line": 3079,
+    "name": "refresh_analyzer_copilot_model",
+    "method": "POST",
+    "path": "/analysis/copilot/model-refresh"
+  },
+  {
+    "line": 3089,
+    "name": "get_analyzer_copilot_context",
+    "method": "POST",
+    "path": "/analysis/copilot/context/{report_id}"
+  },
+  {
+    "line": 3109,
+    "name": "analyzer_copilot_query",
+    "method": "POST",
+    "path": "/analysis/copilot/query"
+  },
+  {
+    "line": 3134,
+    "name": "reset_analyzer_copilot_session",
+    "method": "POST",
+    "path": "/analysis/copilot/session/{session_id}/reset"
+  },
+  {
+    "line": 3141,
+    "name": "run_script",
+    "method": "POST",
+    "path": "/script/run"
+  },
+  {
+    "line": 3199,
+    "name": "run_enterprise_action_agent",
+    "method": "POST",
+    "path": "/enterprise/action-agent/run"
+  },
+  {
+    "line": 3232,
+    "name": "run_enterprise_root_cause_agent",
+    "method": "POST",
+    "path": "/enterprise/root-cause-agent/run"
+  },
+  {
+    "line": 3270,
+    "name": "run_enterprise_doe_orchestrator",
+    "method": "POST",
+    "path": "/enterprise/doe-orchestrator/run"
+  },
+  {
+    "line": 3310,
+    "name": "doe_compare_upload",
+    "method": "POST",
+    "path": "/doe/compare/upload"
+  },
+  {
+    "line": 3380,
+    "name": "get_doe_report",
+    "method": "GET",
+    "path": "/doe/report/{report_id}"
+  },
+  {
+    "line": 3388,
+    "name": "get_doe_agent_logs",
+    "method": "GET",
+    "path": "/doe/agent/logs/{report_id}"
+  },
+  {
+    "line": 3396,
+    "name": "doe_wizard_recommend",
+    "method": "POST",
+    "path": "/doe/wizard/recommend"
+  },
+  {
+    "line": 3430,
+    "name": "doe_wizard_design",
+    "method": "POST",
+    "path": "/doe/wizard/design"
+  },
+  {
+    "line": 3464,
+    "name": "doe_wizard_analyze",
+    "method": "POST",
+    "path": "/doe/wizard/analyze"
+  },
+  {
+    "line": 3601,
+    "name": "doe_wizard_clean",
+    "method": "POST",
+    "path": "/doe/wizard/clean"
+  },
+  {
+    "line": 3629,
+    "name": "doe_wizard_chat",
+    "method": "POST",
+    "path": "/doe/wizard/chat"
+  },
+  {
+    "line": 3713,
+    "name": "analyzer_plan_endpoint",
+    "method": "POST",
+    "path": "/analysis/plan"
+  },
+  {
+    "line": 3769,
+    "name": "analyzer_run_endpoint",
+    "method": "POST",
+    "path": "/analysis/run"
+  },
+  {
+    "line": 3868,
+    "name": "analyzer_plan_revise_endpoint",
+    "method": "POST",
+    "path": "/analysis/plan/revise"
+  },
+  {
+    "line": 3882,
+    "name": "analyzer_report_endpoint",
+    "method": "GET",
+    "path": "/analysis/report/{report_id}"
+  },
+  {
+    "line": 3890,
+    "name": "get_copilot_context",
+    "method": "POST",
+    "path": "/copilot/context/{asset_id}"
+  },
+  {
+    "line": 3940,
+    "name": "copilot_query",
+    "method": "POST",
+    "path": "/copilot/query"
+  },
+  {
+    "line": 3997,
+    "name": "reset_copilot_session",
+    "method": "POST",
+    "path": "/copilot/session/{session_id}/reset"
+  }
+]

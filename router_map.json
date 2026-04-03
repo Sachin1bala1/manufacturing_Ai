@@ -1,0 +1,88 @@
+{
+  "common": [
+    "root",
+    "exec_python",
+    "generate_pptx",
+    "submit_contact",
+    "get_risk_summary",
+    "get_asset_details",
+    "health_check",
+    "get_failure_mode_catalog",
+    "get_ingestion_report",
+    "normalize_time_value",
+    "run_script",
+    "run_enterprise_action_agent",
+    "run_enterprise_root_cause_agent"
+  ],
+  "upload": [
+    "upload_dataset",
+    "upload_highsize_dataset",
+    "upload_data",
+    "upload_batch_data",
+    "industrial_live_upload",
+    "compare_upload",
+    "doe_compare_upload"
+  ],
+  "analytics": [
+    "get_session_data",
+    "get_highsize_session_data",
+    "analyze_dataset",
+    "grounded_insight",
+    "set_session_marks",
+    "apply_session_edits",
+    "apply_session_formula",
+    "analyzer_plan_endpoint",
+    "analyzer_run_endpoint",
+    "analyzer_plan_revise_endpoint",
+    "analyzer_report_endpoint"
+  ],
+  "industrial": [
+    "industrial_live_streams",
+    "industrial_live_drift",
+    "industrial_live_drivers",
+    "industrial_prescriptive_recommend"
+  ],
+  "twin": [
+    "industrial_twin_simulate"
+  ],
+  "agent": [
+    "time_recommendation",
+    "time_policy_decision",
+    "confirm_fix",
+    "get_agent_context"
+  ],
+  "copilot": [
+    "get_copilot_status",
+    "refresh_copilot_model",
+    "get_compare_copilot_status",
+    "refresh_compare_copilot_model",
+    "get_compare_copilot_context",
+    "compare_copilot_query",
+    "reset_compare_copilot_session",
+    "get_analyzer_copilot_status",
+    "refresh_analyzer_copilot_model",
+    "get_analyzer_copilot_context",
+    "analyzer_copilot_query",
+    "reset_analyzer_copilot_session",
+    "get_copilot_context",
+    "copilot_query",
+    "reset_copilot_session"
+  ],
+  "compare": [
+    "get_compare_report",
+    "compare_health",
+    "run_compare_agent",
+    "compare_agent_status",
+    "compare_agent_logs"
+  ],
+  "doe": [
+    "run_enterprise_doe_orchestrator",
+    "get_doe_report",
+    "get_doe_agent_logs",
+    "doe_wizard_recommend",
+    "doe_wizard_design",
+    "doe_wizard_analyze",
+    "doe_wizard_clean",
+    "doe_wizard_chat"
+  ]
+}

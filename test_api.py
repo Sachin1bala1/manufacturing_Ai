@@ -10,13 +10,11 @@ import json
 import time
 from pathlib import Path
 
-# Add the predictive_maintenance directory to Python path
-predictive_maintenance_path = str(Path(__file__).parent / 'predictive_maintenance')
-sys.path.insert(0, predictive_maintenance_path)
+# Ensure project root is on Python path for package imports
 sys.path.insert(0, str(Path(__file__).parent))
 
-def test_imports():
-    """Test that all modules can be imported."""
+def _check_imports() -> bool:
+    """Return True if all modules can be imported."""
     print("Testing module imports...")
 
     try:
@@ -27,25 +25,25 @@ def test_imports():
         print("[OK] Core dependencies imported")
 
         # Import our modules
-        from models.data_models import SensorDataPoint, MaintenanceLog, RiskAssessment
+        from predictive_maintenance.models.data_models import SensorDataPoint, MaintenanceLog, RiskAssessment
         print("[OK] Data models imported")
 
-        from ingestion.ingestion import DataIngestionService
+        from predictive_maintenance.ingestion.ingestion import DataIngestionService
         print("[OK] Ingestion service imported")
 
-        from baseline.baseline import BaselineService
+        from predictive_maintenance.baseline.baseline import BaselineService
         print("[OK] Baseline service imported")
 
-        from rules.rules import RulesEngine
+        from predictive_maintenance.rules.rules import RulesEngine
         print("[OK] Rules engine imported")
 
-        from risk_scoring.risk_scoring import RiskScoringService
+        from predictive_maintenance.risk_scoring.risk_scoring import RiskScoringService
         print("[OK] Risk scoring service imported")
 
-        from reports.reports import ReportsService
+        from predictive_maintenance.reports.reports import ReportsService
         print("[OK] Reports service imported")
 
-        from main import app
+        from predictive_maintenance.main import app
         print("[OK] FastAPI app imported")
 
         return True
@@ -56,13 +54,18 @@ def test_imports():
         traceback.print_exc()
         return False
 
-def test_data_processing():
-    """Test data processing with sample data."""
+
+def test_imports():
+    """Test that all modules can be imported."""
+    assert _check_imports()
+
+def _check_data_processing() -> bool:
+    """Return True if sample data can be processed."""
     print("\nTesting data processing...")
 
     try:
-        from ingestion.ingestion import DataIngestionService
-        from models.data_models import SensorDataPoint
+        from predictive_maintenance.ingestion.ingestion import DataIngestionService
+        from predictive_maintenance.models.data_models import SensorDataPoint
 
         # Create sample data
         sample_data = [
@@ -85,14 +88,14 @@ def test_data_processing():
         print(f"[OK] Created {len(sample_data)} sample sensor readings")
 
         # Test baseline computation
-        from baseline.baseline import BaselineService
+        from predictive_maintenance.baseline.baseline import BaselineService
         baseline_service = BaselineService()
         baselines = baseline_service.compute_baselines(sample_data)
 
         print(f"[OK] Computed baselines for {len(baselines)} assets")
 
         # Test rules engine
-        from rules.rules import RulesEngine
+        from predictive_maintenance.rules.rules import RulesEngine
         rules_engine = RulesEngine(baseline_service)
         rules_evaluations = rules_engine.evaluate_asset(
             "MOTOR-001", "electric_motor", sample_data, []
@@ -101,7 +104,7 @@ def test_data_processing():
         print(f"[OK] Rules engine evaluated {len(rules_evaluations)} rules")
 
         # Test risk scoring
-        from risk_scoring.risk_scoring import RiskScoringService
+        from predictive_maintenance.risk_scoring.risk_scoring import RiskScoringService
         risk_service = RiskScoringService()
         assessment = risk_service.compute_risk_assessment(
             "MOTOR-001", "electric_motor", rules_evaluations, sample_data, []
@@ -117,12 +120,17 @@ def test_data_processing():
         traceback.print_exc()
         return False
 
-def test_csv_processing():
-    """Test CSV file processing."""
+
+def test_data_processing():
+    """Test data processing with sample data."""
+    assert _check_data_processing()
+
+def _check_csv_processing() -> bool:
+    """Return True if CSVs can be processed."""
     print("\nTesting CSV processing...")
 
     try:
-        from ingestion.ingestion import DataIngestionService
+        from predictive_maintenance.ingestion.ingestion import DataIngestionService
 
         service = DataIngestionService()
 
@@ -154,23 +162,28 @@ def test_csv_processing():
         traceback.print_exc()
         return False
 
+
+def test_csv_processing():
+    """Test CSV file processing."""
+    assert _check_csv_processing()
+
 def main():
     """Run all tests."""
     print("PREDICTIVE MAINTENANCE SYSTEM TEST")
     print("=" * 50)
 
     # Test imports
-    if not test_imports():
+    if not _check_imports():
         print("\n[X] Import tests failed. Cannot continue.")
         return False
 
     # Test data processing
-    if not test_data_processing():
+    if not _check_data_processing():
         print("\n[X] Data processing tests failed.")
         return False
 
     # Test CSV processing
-    if not test_csv_processing():
+    if not _check_csv_processing():
         print("\n[X] CSV processing tests failed.")
         return False
 

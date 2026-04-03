@@ -1,0 +1,43 @@
+# Secrets — never commit real keys
+.env
+*.env
+!.env.example
+
+# Python bytecode
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ai_venv/
+
+# Node
+node_modules/
+predictive-maintenance-frontend/node_modules/
+
+# Logs
+*.log
+*.err.log
+logs/
+predictive_maintenance/logs/
+
+# Database files (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+# Exception: keep the knowledge twin schema in version control if needed
+# !predictive_maintenance/knowledge_twin/schema.sql
+
+# Runtime session uploads (generated at runtime, not source)
+predictive_maintenance/runtime_uploads/
+
+# Pytest / test cache
+.pytest_cache/
+.tmp_pytest/
+
+# Build artifacts
+dist/
+build/

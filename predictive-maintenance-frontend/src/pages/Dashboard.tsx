@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw, TrendingUp, AlertTriangle, CheckCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Card, CardContent } from '../components/ui/card';
 import { FileUpload } from '../components/FileUpload';
 import { RiskTable } from '../components/RiskTable';
 import { AssetSelector } from '../components/AssetSelector';
@@ -11,7 +11,7 @@ import { IndicatorTrends } from '../components/IndicatorTrends';
 import { AlertExplanation } from '../components/AlertExplanation';
 import { ActionOwnership } from '../components/ActionOwnership';
 import { CopilotPanel } from '../components/CopilotPanel';
-import { apiClient } from '../lib/api';
+import { apiClient, getErrorMessage } from '../lib/api';
 import type { RiskSummaryResponse, HealthResponse, AssetDetails } from '../types/api';
 
 export function Dashboard() {
@@ -21,8 +21,9 @@ export function Dashboard() {
   const [assetDetails, setAssetDetails] = useState<AssetDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [dataVersion, setDataVersion] = useState(0);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -35,21 +36,28 @@ export function Dashboard() {
       setRiskSummary(riskData);
       setHealth(healthData);
 
-      if (riskData.assessments.length > 0 && !selectedAssetId) {
+      if (riskData.assessments.length === 0) {
+        setSelectedAssetId(null);
+        setAssetDetails(null);
+      } else if (
+        !selectedAssetId ||
+        !riskData.assessments.some((assessment) => assessment.asset_id === selectedAssetId)
+      ) {
         setSelectedAssetId(riskData.assessments[0].asset_id);
       }
-    } catch (err: any) {
-      const errorMessage = err.response?.data?.detail || err.message || 'Failed to load data';
-      setError(errorMessage);
+
+      setDataVersion((version) => version + 1);
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Failed to load data'));
       console.error('Dashboard error:', err);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [selectedAssetId]);
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   useEffect(() => {
     const loadAssetDetails = async () => {
@@ -57,13 +65,13 @@ export function Dashboard() {
       try {
         const details = await apiClient.getAssetDetails(selectedAssetId);
         setAssetDetails(details);
-      } catch (err: any) {
-        setError(err.response?.data?.detail || err.message || 'Failed to load asset details');
+      } catch (err: unknown) {
+        setError(getErrorMessage(err, 'Failed to load asset details'));
       }
     };
 
     loadAssetDetails();
-  }, [selectedAssetId]);
+  }, [selectedAssetId, dataVersion]);
 
   const handleUploadSuccess = () => {
     // Refresh data after successful upload
@@ -101,9 +109,9 @@ export function Dashboard() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Predictive Maintenance Dashboard</h1>
+            <h1 className="text-3xl font-bold text-gray-900">Preventive Maintenance</h1>
             <p className="text-gray-600 mt-1">
-              Monitor asset health and maintenance recommendations
+              Monitor asset health, failure risk, and maintenance actions inside the manufacturing workspace
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -229,8 +237,8 @@ export function Dashboard() {
 
         {/* Footer */}
         <div className="text-center text-sm text-gray-500 py-8 border-t">
-          <p>Predictive Maintenance System - Powered by deterministic engineering logic</p>
-          <p className="mt-1">No AI/ML required - based on established industrial standards</p>
+          <p>Manufacturing Operations Intelligence - Preventive maintenance module</p>
+          <p className="mt-1">Deterministic engineering logic backed by the shared manufacturing platform</p>
         </div>
       </div>
     </div>

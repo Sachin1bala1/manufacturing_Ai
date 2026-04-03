@@ -12,6 +12,33 @@ This system uses established industrial standards and engineering principles to:
 
 **No machine learning required** - all logic is deterministic and based on engineering best practices.
 
+## Engineering Decision System (DOE-Ready)
+
+This system now supports DOE-grade baseline vs experiment validation with a strict
+separation between AI reasoning and numerical computation:
+
+- **AI may** select methods, explain outcomes, and propose next experiments.
+- **AI may not** generate any numerical outputs.
+- **Every number shown to users is computed by Python execution.**
+
+### Multi-Agent Architecture
+
+1. **Analysis Planner (LLM)**: chooses alignment, tests, windowing, transformations.
+2. **Execution Agent (Python)**: computes statistics and p-values.
+3. **Validation Agent (LLM)**: verifies test validity and sample adequacy.
+4. **Engineering Explanation Agent (LLM)**: translates results into engineering guidance.
+5. **Error Recovery Agent (LLM)**: proposes fixes for ingestion or statistical failures.
+
+## Engineering Data Analyzer (Single Dataset)
+
+Upload one CSV/XLS/XLSX file and run a fully auditable analysis pipeline:
+- Deterministic dataset profiling (types, missing %, distribution, stationarity).
+- LLM planner proposes tests/plots (JSON only).
+- Python execution runs statistics and generates plots.
+- Validation agent checks statistical validity.
+- Deterministic confidence scoring.
+- Engineering explanation agent summarizes results.
+
 ## Canonical Data Contract
 
 All ingested data is converted into the canonical internal schema before processing:
@@ -120,6 +147,36 @@ PUMP-001,seal_failure,2024-01-20T09:15:00Z
 
 ### GET /risk_summary
 Get risk assessment summary for all monitored assets.
+
+### POST /upload/batch
+Upload multiple sensor files (CSV or Excel) and get per-file deterministic analysis results.
+
+**Request:**
+- `sensor_files`: One or more sensor data files (CSV/XLS/XLSX)
+- `asset_id`: Optional asset identifier (applies to all files if provided)
+- `asset_type`: Optional asset type (`electric_motor` or `pump`)
+- `default_date`: Optional ISO date for time-only datasets
+- `start_date`: Optional ISO date for relative time datasets
+
+**Example Response (abridged):**
+```json
+{
+  "success": true,
+  "message": "Processed 2 files",
+  "files_processed": 2,
+  "total_records_processed": 300,
+  "assets_updated": ["MOTOR-001", "PUMP-001"],
+  "file_results": [
+    {
+      "file_name": "motor.xlsx",
+      "success": true,
+      "records_processed": 150,
+      "assets_updated": ["MOTOR-001"],
+      "ingestion_report_id": "..."
+    }
+  ]
+}
+```
 
 **Example Response:**
 ```json
@@ -286,7 +343,129 @@ set GEMINI_MODEL=gemini-1.5-flash
 
 If the key is not set, the copilot returns a deterministic fallback summary.
 
+**Permanent setup (recommended):**
+1. Copy `.env.example` to `.env` in the project root.
+2. Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL`.
+3. Restart the backend.
+
 Copilot interactions are logged to `predictive_maintenance/logs/copilot.log` for auditability.
+Comparison copilot interactions are logged to `predictive_maintenance/logs/compare_copilot.log`.
+
+## Baseline vs Experiment Comparison
+
+### POST /compare/upload
+Upload baseline and experiment files (CSV/XLS/XLSX) to run deterministic comparison.
+
+**Request:**
+- `baseline_file`: Baseline dataset
+- `experiment_file`: Experiment dataset
+- `asset_id`: Optional asset identifier
+- `analysis_mode`: `ai_assisted` or `deterministic`
+
+**Example Response (abridged):**
+```json
+{
+  "success": true,
+  "report_id": "c2fca0a4-7f2e-4a71-bd6a-acde3c0f1f9b",
+  "message": "Comparison completed.",
+  "warnings": []
+}
+```
+
+### GET /compare/report/{report_id}
+Return full comparison report with summary, signal comparisons, and alignment metadata.
+
+### GET /compare/health
+Comparison subsystem health.
+
+### POST /compare/agent/run
+Run comparison pipeline with agent logging.
+
+### GET /compare/agent/status/{job_id}
+Return agent pipeline status.
+
+### GET /compare/agent/logs/{job_id}
+Return agent execution logs.
+
+### POST /compare/copilot/context/{report_id}
+Return structured context for the comparison copilot and bind it to a session.
+
+### POST /compare/copilot/query
+Ask the comparison copilot questions about the baseline vs experiment report.
+
+**Request:**
+```json
+{
+  "report_id": "c2fca0a4-7f2e-4a71-bd6a-acde3c0f1f9b",
+  "question": "Which signal drives the largest deviation?",
+  "role": "engineer",
+  "session_id": "compare_session_1700000000000"
+}
+```
+
+Plot-oriented questions return an additional `python_script` field that can be executed
+by a script runner to generate the requested chart (for example, a box plot).
+
+### GET /compare/copilot/status
+Return Gemini availability and the resolved model for comparison copilot calls.
+
+### POST /compare/copilot/model-refresh
+Refresh the comparison copilot model selection.
+
+### POST /compare/copilot/session/{session_id}/reset
+Clear comparison copilot memory and cached context for a session.
+
+### POST /script/run
+Execute a Python script on the backend and return stdout/stderr and any generated PNG images.
+
+Set `SCRIPT_RUNNER_PYTHON` to override the Python executable used for scripts
+(defaults to `.venv` if available, otherwise the backend interpreter).
+
+## DOE Validation (Baseline vs Experiment)
+
+### POST /doe/compare/upload
+Upload baseline and experiment files (CSV/XLS/XLSX) with process metadata for DOE validation.
+
+**Request (multipart):**
+- `baseline_file`, `experiment_file`
+- `process_name`, `engineer`
+- `baseline_description`, `experiment_description` (optional)
+- `doe_factors` (optional JSON string)
+- `column_mapping` (optional JSON mapping of canonical -> raw column names)
+- `default_date`, `start_date` (optional ISO dates for time normalization)
+
+### GET /doe/report/{report_id}
+Return the full DOE validation report (comparison table, stability, confidence, verdict).
+
+### GET /doe/agent/logs/{report_id}
+Return agent logs for planner/execution/validation/explanation steps.
+
+DOE reports may include `plot_scripts` for correlation or trend plots. These scripts
+are generated from computed data and can be executed via `/script/run`.
+
+### POST /analysis/plan
+Upload a single dataset and return dataset profile + AI suggested analysis plan (JSON).
+
+### POST /analysis/run
+Execute the approved analysis plan on the dataset and return an analysis report id.
+
+### GET /analysis/report/{report_id}
+Return the full Engineering Data Analyzer report.
+
+### POST /analysis/copilot/context/{report_id}
+Return structured context for the analyzer copilot and bind it to a session.
+
+### POST /analysis/copilot/query
+Ask the analyzer copilot questions about the current analysis report.
+
+### GET /analysis/copilot/status
+Return Gemini availability and the resolved model for analyzer copilot calls.
+
+### POST /analysis/copilot/model-refresh
+Refresh the analyzer copilot model selection.
+
+### POST /analysis/copilot/session/{session_id}/reset
+Clear analyzer copilot memory and cached context for a session.
 
 ## Upgrades Applied
 

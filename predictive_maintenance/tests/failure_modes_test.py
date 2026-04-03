@@ -1,13 +1,13 @@
 from predictive_maintenance.rules.engine import FailureModeEngine
 from predictive_maintenance.baseline.baseline import BaselineService
 from predictive_maintenance.models.data_models import SensorDataPoint, AssetType
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 
 def test_failure_mode_engine_runs():
     baseline = BaselineService()
     engine = FailureModeEngine(baseline)
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     sensor_data = [
         SensorDataPoint(timestamp=now - timedelta(hours=i), asset_id="MOTOR-001",
                         temperature=70 + i * 0.1, vibration=2.0 + i * 0.05, run_hours=1000 + i)

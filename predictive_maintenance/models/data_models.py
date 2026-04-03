@@ -7,7 +7,7 @@ All models include validation and documentation for production use.
 
 from datetime import datetime
 from typing import Dict, List, Optional, Any
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 from enum import Enum
 
 
@@ -57,7 +57,7 @@ class SensorDataPoint(BaseModel):
         None, description="Raw signal columns preserved for traceability"
     )
 
-    @validator('timestamp', pre=True)
+    @field_validator('timestamp', mode='before')
     def parse_timestamp(cls, v):
         """Parse timestamp from string or datetime object."""
         if isinstance(v, str):
@@ -71,7 +71,7 @@ class MaintenanceLog(BaseModel):
     failure_type: FailureType = Field(..., description="Type of failure or maintenance performed")
     failure_date: datetime = Field(..., description="Date of the failure/maintenance event")
 
-    @validator('failure_date', pre=True)
+    @field_validator('failure_date', mode='before')
     def parse_failure_date(cls, v):
         """Parse failure date from string or datetime object."""
         if isinstance(v, str):
@@ -204,6 +204,39 @@ class CopilotQueryRequest(BaseModel):
     asset_id: str
     question: str
     role: str
+    session_id: Optional[str] = None
+
+
+class ComparisonCopilotContextRequest(BaseModel):
+    """Optional request payload for comparison copilot context setup."""
+    session_id: Optional[str] = None
+
+
+class ComparisonCopilotQueryRequest(BaseModel):
+    """Request payload for comparison copilot query."""
+    report_id: str
+    question: str
+    role: str
+    session_id: Optional[str] = None
+
+
+class AnalyzerCopilotContextRequest(BaseModel):
+    """Optional request payload for analyzer copilot context setup."""
+    session_id: Optional[str] = None
+
+
+class AnalyzerCopilotQueryRequest(BaseModel):
+    """Request payload for analyzer copilot query."""
+    report_id: str
+    question: str
+    role: str
+    session_id: Optional[str] = None
+
+
+class AnalyzerCopilotContextResponse(BaseModel):
+    """Response payload for analyzer copilot context setup."""
+    report_id: str
+    generated_at: str
 
 
 class CopilotEvidence(BaseModel):
@@ -220,6 +253,29 @@ class CopilotResponse(BaseModel):
     confidence_disclaimer: str
     decision_support: str = Field(default="Decision Support Only")
     hypotheses: Optional[List[Dict[str, Any]]] = None
+    llm_used: Optional[bool] = None
+    python_script: Optional[str] = None
+
+
+class ScriptRunRequest(BaseModel):
+    """Request payload for executing a Python script."""
+    code: str
+    timeout_sec: Optional[int] = Field(default=20, ge=1, le=120)
+    session_id: Optional[str] = None
+    persist_changes: bool = False
+
+
+class ScriptRunImage(BaseModel):
+    filename: str
+    data_uri: str
+
+
+class ScriptRunResponse(BaseModel):
+    """Response payload for Python script execution."""
+    stdout: str
+    stderr: str
+    images: List[ScriptRunImage] = Field(default_factory=list)
+    chartSpec: Optional[Dict[str, Any]] = None
 
 
 class TimeNormalizationRequest(BaseModel):
@@ -272,6 +328,29 @@ class UploadResponse(BaseModel):
     warnings: List[str] = Field(default_factory=list)
     ingestion_report_id: Optional[str] = None
     transformation_report: Optional[Dict[str, Any]] = None
+
+
+class FileAnalysisSummary(BaseModel):
+    """Per-file deterministic analysis summary."""
+    file_name: str
+    success: bool
+    message: str
+    records_processed: int
+    assets_updated: List[str]
+    errors: List[str] = Field(default_factory=list)
+    warnings: List[str] = Field(default_factory=list)
+    ingestion_report_id: Optional[str] = None
+    risk_assessments: List[RiskAssessment] = Field(default_factory=list)
+
+
+class BatchUploadResponse(BaseModel):
+    """Response from batch data upload endpoint."""
+    success: bool
+    message: str
+    files_processed: int
+    total_records_processed: int
+    assets_updated: List[str]
+    file_results: List[FileAnalysisSummary]
 
 
 class RiskSummaryResponse(BaseModel):

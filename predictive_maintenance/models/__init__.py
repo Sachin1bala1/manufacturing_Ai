@@ -19,6 +19,9 @@ from .data_models import (
     BaselineBand,
     CopilotContextRequest,
     CopilotQueryRequest,
+    AnalyzerCopilotContextRequest,
+    AnalyzerCopilotQueryRequest,
+    AnalyzerCopilotContextResponse,
     CopilotEvidence,
     CopilotResponse,
     TimeNormalizationRequest,
@@ -28,6 +31,8 @@ from .data_models import (
     TimeRecommendationRequest,
     ExecutionPolicyDecision,
     UploadResponse,
+    FileAnalysisSummary,
+    BatchUploadResponse,
     RiskSummaryResponse,
     APIError
 )
@@ -51,6 +56,9 @@ __all__ = [
     'BaselineBand',
     'CopilotContextRequest',
     'CopilotQueryRequest',
+    'AnalyzerCopilotContextRequest',
+    'AnalyzerCopilotQueryRequest',
+    'AnalyzerCopilotContextResponse',
     'CopilotEvidence',
     'CopilotResponse',
     'TimeNormalizationRequest',
@@ -60,6 +68,8 @@ __all__ = [
     'TimeRecommendationRequest',
     'ExecutionPolicyDecision',
     'UploadResponse',
+    'FileAnalysisSummary',
+    'BatchUploadResponse',
     'RiskSummaryResponse',
     'APIError'
 ]

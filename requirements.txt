@@ -11,3 +11,10 @@ pydantic
 
 # Date and time handling
 python-dateutil
+
+# Environment variable loading
+python-dotenv
+
+# HTTP client for agent planning/repair
+httpx
+requests

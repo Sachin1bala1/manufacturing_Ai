@@ -1,4 +1,3 @@
-import React from 'react';
 import { Badge } from './ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import {
@@ -64,7 +63,7 @@ export function RiskTable({ assessments, isLoading = false }: RiskTableProps) {
                       {assessment.asset_id}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={getRiskColor(assessment.risk_score) as any}>
+                      <Badge variant={getRiskColor(assessment.risk_score)}>
                         {assessment.risk_score}
                       </Badge>
                     </TableCell>
@@ -99,7 +98,7 @@ export function RiskTable({ assessments, isLoading = false }: RiskTableProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">{assessment.asset_id}</CardTitle>
-                <Badge variant={getRiskColor(assessment.risk_score) as any}>
+                <Badge variant={getRiskColor(assessment.risk_score)}>
                   {assessment.risk_score}
                 </Badge>
               </div>

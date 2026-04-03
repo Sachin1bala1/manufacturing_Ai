@@ -198,9 +198,13 @@ class DataIngestionService:
         - Links maintenance to specific assets for failure pattern analysis
         """
         try:
-            df = pd.read_csv(file_path, parse_dates=['failure_date'])
+            path = Path(file_path)
+            if path.suffix.lower() in [".xls", ".xlsx"]:
+                df = pd.read_excel(file_path)
+            else:
+                df = pd.read_csv(file_path, parse_dates=['failure_date'])
         except Exception as e:
-            return [], [f"Failed to read maintenance CSV file: {str(e)}"]
+            return [], [f"Failed to read maintenance file: {str(e)}"]
 
         errors = []
 
